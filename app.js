@@ -165,7 +165,7 @@
   }
 
   /* HP dengan RAM 4 GB ke bawah: ganti kategori tanpa animasi (hanya Chrome yang memberi tahu RAM) */
-  if (navigator.deviceMemory <= 4 && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
+  if (navigator.deviceMemory <= 4 && window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) {
     document.documentElement.classList.add("hp-lemah");
   }
 
@@ -209,7 +209,7 @@
     grid.replaceChildren.apply(grid, cards);
 
     /* HP: kartu memudar masuk bersama-sama, satu animasi saja supaya ringan */
-    if (grid.animate && !document.documentElement.classList.contains("hp-lemah") && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
+    if (grid.animate && !document.documentElement.classList.contains("hp-lemah") && window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) {
       grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
     }
     countLabel.textContent = "Menampilkan " + visible.length + " dari " + products.length + " mod";
@@ -509,7 +509,7 @@
   /* Versi kecil: nama.webp punya pasangan nama-kecil.webp. Kalau belum ada, dipakai gambar aslinya. */
   function smallSrc(src) {
     /* HP memakai gambar 640px, PC 960px */
-    var suffix = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches ? "-mini.webp" : "-kecil.webp";
+    var suffix = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches ? "-mini.webp" : "-kecil.webp";
     var small = String(src).replace(/\.webp$/i, suffix);
     return 'src="' + escapeHtml(small) + '" data-full="' + escapeHtml(src) + '"';
   }
@@ -886,7 +886,7 @@
 
   var heroArt = document.querySelector(".hero-art");
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (heroArt && !motionPreference.matches && !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
+  if (heroArt && !motionPreference.matches && !window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) {
     var parallaxQueued = false;
     window.addEventListener("scroll", function () {
       if (parallaxQueued) return;

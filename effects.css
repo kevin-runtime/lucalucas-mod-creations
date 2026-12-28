@@ -252,7 +252,7 @@ body::after { display: none; }
 @media (max-width: 560px) { .update-badge { top: 5px; right: 5px; padding: 3px 7px; font-size: 8px; line-height: 1.2; background: rgba(20,10,14,.72); } }
 
 /* ===== HP: versi ringan (hanya opacity dan geser, tanpa filter/blend) ===== */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .hero-scroll { animation: none; }
   .hero-art, .hero-art-caption { animation: none; }
@@ -265,7 +265,7 @@ body::after { display: none; }
 }
 
 /* ===== HP: yang di luar layar tidak digambar ===== */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   .about-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
   .site-footer { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 }
@@ -275,7 +275,7 @@ body::after { display: none; }
 .hero.is-picking .hero-art-wrap { opacity: 0; transition: opacity .35s ease; }
 
 /* HP saja: tanpa glow di tombol kategori dan Gratis/Berbayar (PC tetap pakai glow) */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   .catalog .filter-chip, .catalog .filter-chip:hover, .catalog .filter-chip.is-active:hover,
   .catalog .filter-pill, .catalog .type-filter button { box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
   .catalog .filter-list.has-pill .filter-chip.is-active, .catalog .filter-list.has-pill .filter-chip.is-active:hover,
@@ -283,24 +283,24 @@ body::after { display: none; }
 }
 
 /* ===== HP: tanpa animasi muncul saat scroll / ganti kategori ===== */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .product-card, .product-card.reveal { animation: none; }
 }
 
 /* ===== HP: tanpa bayangan supaya lebih ringan digambar ===== */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
 }
 
 /* ===== HP: background sederhana (tanpa lapisan gambar yang menempel di layar) ===== */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   body::before { display: none; }
   .catalog { background-image: none; }
 }
 
 /* ===== HP: penanda kategori cuma digeser (ukuran tidak dianimasikan) ===== */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   .filter-pill, .type-pill { transition: transform .28s ease-out, opacity .2s; }
 }
 
@@ -310,7 +310,7 @@ body::after { display: none; }
 }
 
 /* HP: hero memudar saat di-scroll ke bawah, muncul lagi saat kembali */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
   .hero .hero-art-wrap.is-visible { transition: opacity .3s ease, visibility 0s; }
   .hero.is-away .hero-art-wrap.is-visible { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 }

@@ -9,7 +9,7 @@
   /* 1. Header jadi "pulau" saat digulir */
   var header = document.querySelector(".site-header");
   /* di HP bentuk header tetap, supaya scroll ringan */
-  var fixedHeader = window.matchMedia("(max-width: 760px), (pointer: coarse)");
+  var fixedHeader = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)");
   function updateHeader() { header.classList.toggle("is-island", !fixedHeader.matches && window.scrollY > 60); }
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
@@ -216,7 +216,7 @@
 /* HP: hero diam, sesekali kedip + getar. Selagi memilih kategori, hero disembunyikan dulu. */
 (function () {
   var hero = document.querySelector(".hero");
-  if (!hero || !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
+  if (!hero || !window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) return;
   var art = hero.querySelector(".hero-art");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timer = 0, lastScroll = 0;
@@ -272,7 +272,7 @@
   var hero = document.querySelector(".hero");
   var wrap = document.querySelector(".hero-art-wrap");
   if (!hero || !wrap || !("IntersectionObserver" in window)) return;
-  if (!window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
+  if (!window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) return;
   new IntersectionObserver(function (entries) {
     var entry = entries[entries.length - 1];
     /* hilang kalau bagian atasnya sudah lewat dan yang tersisa kurang dari 60% */
