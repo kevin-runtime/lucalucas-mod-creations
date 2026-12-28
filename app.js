@@ -173,7 +173,7 @@
           '<div class="product-image-wrap">',
             buildUpdateBadge(product),
             product.image
-              ? '<img class="product-image" ' + smallSrc(product.image) + ' alt="' + escapeHtml(product.name + " — " + product.game) + '" loading="lazy">'
+              ? '<img class="product-image" ' + smallSrc(product.image) + ' alt="' + escapeHtml(product.name + " — " + product.game) + '" loading="lazy" decoding="async">'
               : '<span class="image-empty">Gambar menyusul</span>',
           '</div>',
           '<div class="product-info">',
@@ -860,7 +860,7 @@
 
   var heroArt = document.querySelector(".hero-art");
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (heroArt && !motionPreference.matches) {
+  if (heroArt && !motionPreference.matches && !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
     var parallaxQueued = false;
     window.addEventListener("scroll", function () {
       if (parallaxQueued) return;

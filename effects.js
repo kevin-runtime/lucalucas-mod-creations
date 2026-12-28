@@ -147,6 +147,8 @@
   var layer = document.querySelector(".side-stars");
   var cols = document.querySelectorAll(".side-col");
   if (!stage || !layer || !cols.length) return;
+  /* bintang disembunyikan di layar sempit, jadi tidak perlu dihitung */
+  if (window.matchMedia("(max-width: 1419px)").matches) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var target = 0, current = 0, running = false;
   function frame() {
