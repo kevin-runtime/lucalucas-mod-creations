@@ -255,38 +255,41 @@ body::after { display: none; }
 @media (max-width: 760px), (pointer: coarse) {
   *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .hero-scroll { animation: none; }
-  .hero-art { filter: none; mix-blend-mode: normal; animation: hp-kedip 10s linear infinite; }
+  .hero-art, .hero-art-caption { animation: none; }
+  .hero-art { filter: none; mix-blend-mode: normal; will-change: translate, opacity; }
   .hero-art-wrap::before { filter: none; }
-  .hero-glitch { filter: none; mix-blend-mode: normal; will-change: opacity, translate; }
-  /* potongan gambarnya tetap, yang bergerak cuma posisinya */
-  .hero-glitch-a { filter: none; animation-name: hp-glitch-a; clip-path: polygon(0 14%, 100% 14%, 100% 23%, 0 23%, 0 52%, 100% 52%, 100% 64%, 0 64%); }
-  .hero-glitch-b { filter: none; animation-name: hp-glitch-b; clip-path: polygon(0 34%, 100% 34%, 100% 42%, 0 42%, 0 74%, 100% 74%, 100% 86%, 0 86%); }
+  /* glitch HP = kedip + getar dari effects.js, lapisan glitch tidak dipakai */
+  .hero-glitch { display: none; }
   .site-header, .site-header * { transition: none !important; }
   .site-header { background: rgba(24,13,17,.95); }
 }
-@keyframes hp-kedip {
-  0%, 68% { opacity: 1; } 69% { opacity: .15; } 70% { opacity: 1; }
-  71.5%, 90% { opacity: 0; } 91% { opacity: 1; } 92% { opacity: .2; } 93%, 100% { opacity: 1; }
-}
-@keyframes hp-glitch-a {
-  0%, 100% { opacity: 0; translate: 0 0; }
-  30%, 64%, 91% { opacity: .9; translate: -18px 0; }
-  31%, 66%, 93% { opacity: .9; translate: 14px 0; }
-  32%, 68%, 95% { opacity: .85; translate: -10px 0; }
-  33%, 71%, 96% { opacity: 0; translate: 0 0; }
-}
-@keyframes hp-glitch-b {
-  0%, 100% { opacity: 0; translate: 0 0; }
-  30.5%, 65%, 92% { opacity: .7; translate: 16px 0; }
-  31.5%, 67%, 94% { opacity: .7; translate: -12px 0; }
-  32.5%, 69%, 95.5% { opacity: .6; translate: 8px 0; }
-  33.5%, 71%, 96.5% { opacity: 0; translate: 0 0; }
-}
 
-/* ===== HP: glitch istirahat saat disentuh + yang di luar layar tidak digambar ===== */
-.hero.is-busy .hero-glitch { visibility: hidden; }
+/* ===== HP: yang di luar layar tidak digambar ===== */
 @media (max-width: 760px), (pointer: coarse) {
   .product-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
   .about-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
   .site-footer { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+}
+
+/* HP: hero disembunyikan selagi memilih kategori */
+/* memudar saat hilang; saat kembali langsung muncul dengan glitch */
+.hero.is-picking .hero-art-wrap { opacity: 0; transition: opacity .35s ease; }
+
+/* HP saja: tanpa glow di tombol kategori dan Gratis/Berbayar (PC tetap pakai glow) */
+@media (max-width: 760px), (pointer: coarse) {
+  .catalog .filter-chip, .catalog .filter-chip:hover, .catalog .filter-chip.is-active:hover,
+  .catalog .filter-pill, .catalog .type-filter button { box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+  .catalog .filter-list.has-pill .filter-chip.is-active, .catalog .filter-list.has-pill .filter-chip.is-active:hover,
+  .catalog .type-filter.has-pill button[aria-pressed="true"], .catalog .filter-game-icon { box-shadow: none; }
+}
+
+/* ===== HP: tanpa animasi muncul saat scroll / ganti kategori ===== */
+@media (max-width: 760px), (pointer: coarse) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .product-card, .product-card.reveal { animation: none; }
+}
+
+/* ===== HP: tanpa bayangan supaya lebih ringan digambar ===== */
+@media (max-width: 760px), (pointer: coarse) {
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
 }

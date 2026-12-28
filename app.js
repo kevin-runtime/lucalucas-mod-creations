@@ -164,12 +164,14 @@
     }).join("") + '</div>';
   }
 
+  /* Kartu dibuat sekali lalu disimpan. Ganti kategori hanya memasang/melepas kartunya. */
+  var cardCache = {};
   function renderProducts() {
     var visible = getVisibleProducts();
-    grid.innerHTML = visible.map(function (product, index) {
+    var cards = visible.map(function (product, index) {
       var downloadCount = getDownloadCount(product);
       return [
-        '<article class="product-card reveal is-visible" data-open-product="', escapeHtml(product.id), '" tabindex="0" role="button" aria-label="Lihat detail ', escapeHtml(product.name), '" style="--card-index:', index, '">',
+        '<article class="product-card reveal is-visible" data-open-product="', escapeHtml(product.id), '" tabindex="0" role="button" aria-label="Lihat detail ', escapeHtml(product.name), '">',
           '<div class="product-image-wrap">',
             buildUpdateBadge(product),
             product.image
@@ -187,7 +189,19 @@
           '</div>',
         '</article>'
       ].join("");
-    }).join("");
+    }).map(function (html, index) {
+      var id = visible[index].id;
+      var saved = cardCache[id];
+      /* dibuat ulang hanya kalau isinya berubah, misalnya angka unduhan */
+      if (!saved || saved.html !== html) {
+        var holder = document.createElement("template");
+        holder.innerHTML = html;
+        saved = cardCache[id] = { html: html, element: holder.content.firstChild };
+      }
+      saved.element.style.setProperty("--card-index", index);
+      return saved.element;
+    });
+    grid.replaceChildren.apply(grid, cards);
     countLabel.textContent = "Menampilkan " + visible.length + " dari " + products.length + " mod";
     emptyState.hidden = visible.length > 0;
   }

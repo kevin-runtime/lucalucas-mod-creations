@@ -209,17 +209,55 @@
   move();
 })();
 
-/* HP: glitch disembunyikan sebentar saat layar di-scroll atau disentuh, muncul lagi setelah diam */
+/* HP: hero diam, sesekali kedip + getar. Selagi memilih kategori, hero disembunyikan dulu. */
 (function () {
   var hero = document.querySelector(".hero");
   if (!hero || !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
-  var timer = 0;
-  function busy() {
-    hero.classList.add("is-busy");
-    window.clearTimeout(timer);
-    timer = window.setTimeout(function () { hero.classList.remove("is-busy"); }, 400);
+  var art = hero.querySelector(".hero-art");
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = 0, lastScroll = 0;
+  function glitch() {
+    if (calm || !art || !art.animate) return;
+    art.animate([
+      { translate: "0 0", opacity: 1 },
+      { translate: "-14px 0", opacity: .3 },
+      { translate: "12px 0", opacity: 1 },
+      { translate: "-8px 0", opacity: 0 },
+      { translate: "10px 0", opacity: 1 },
+      { translate: "-4px 0", opacity: .4 },
+      { translate: "0 0", opacity: 1 }
+    ].map(function (frame) { frame.easing = "steps(1, end)"; return frame; }), 550);
   }
-  ["scroll", "touchstart", "touchmove", "pointerdown"].forEach(function (name) {
-    window.addEventListener(name, busy, { passive: true });
-  });
+  /* glitch, memudar hilang, lalu muncul lagi sambil glitch (total 3,2 detik) */
+  function vanish() {
+    if (calm || !art || !art.animate) return;
+    function frame(offset, x, opacity, smooth) {
+      return { offset: offset, translate: x + "px 0", opacity: opacity, easing: smooth ? "ease" : "steps(1, end)" };
+    }
+    var frames = [
+      frame(0, 0, 1), frame(.03, -14, .3), frame(.06, 12, 1), frame(.09, -8, .4), frame(.12, 10, 1),
+      frame(.15, 0, 1, true),   /* mulai memudar */
+      frame(.33, 0, 0),         /* hilang */
+      frame(.80, -14, 1), frame(.84, 12, .2), frame(.88, -8, 1), frame(.92, 6, .5), frame(.96, 0, 1), frame(1, 0, 1)
+    ];
+    art.animate(frames, 3200);
+    var caption = hero.querySelector(".hero-art-caption");
+    if (caption) caption.animate(frames.map(function (f) { return { offset: f.offset, opacity: f.opacity, easing: f.easing }; }), 3200);
+  }
+  /* tiap 10 detik, hanya kalau hero terlihat dan layar sedang tidak di-scroll */
+  window.addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true });
+  window.setInterval(function () {
+    if (document.hidden || Date.now() - lastScroll < 600) return;
+    if (hero.classList.contains("is-offscreen") || hero.classList.contains("is-picking")) return;
+    vanish();
+  }, 10000);
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".filter-chip, .type-filter button")) return;
+    hero.classList.add("is-picking");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () {
+      hero.classList.remove("is-picking");
+      glitch();
+    }, 1500); /* lama tunggu setelah pilihan terakhir */
+  }, true);
 })();
