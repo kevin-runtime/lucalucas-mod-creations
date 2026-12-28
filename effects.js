@@ -8,7 +8,9 @@
 
   /* 1. Header jadi "pulau" saat digulir */
   var header = document.querySelector(".site-header");
-  function updateHeader() { header.classList.toggle("is-island", window.scrollY > 60); }
+  /* di HP bentuk header tetap, supaya scroll ringan */
+  var fixedHeader = window.matchMedia("(max-width: 760px), (pointer: coarse)");
+  function updateHeader() { header.classList.toggle("is-island", !fixedHeader.matches && window.scrollY > 60); }
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 

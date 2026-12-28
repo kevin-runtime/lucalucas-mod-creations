@@ -293,3 +293,19 @@ body::after { display: none; }
 @media (max-width: 760px), (pointer: coarse) {
   *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
 }
+
+/* ===== HP: background sederhana (tanpa lapisan gambar yang menempel di layar) ===== */
+@media (max-width: 760px), (pointer: coarse) {
+  body::before { display: none; }
+  .catalog { background-image: none; }
+}
+
+/* ===== HP: penanda kategori cuma digeser (ukuran tidak dianimasikan) ===== */
+@media (max-width: 760px), (pointer: coarse) {
+  .filter-pill, .type-pill { transition: transform .28s ease-out, opacity .2s; }
+}
+
+/* HP: bintang hero sedikit di atas kepala */
+@media (max-width: 560px) {
+  .hero-art-wrap .hero-stars { top: -30px; }
+}

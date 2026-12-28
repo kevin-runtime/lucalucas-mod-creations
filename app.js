@@ -202,6 +202,11 @@
       return saved.element;
     });
     grid.replaceChildren.apply(grid, cards);
+
+    /* HP: kartu memudar masuk bersama-sama, satu animasi saja supaya ringan */
+    if (grid.animate && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
+      grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    }
     countLabel.textContent = "Menampilkan " + visible.length + " dari " + products.length + " mod";
     emptyState.hidden = visible.length > 0;
   }
@@ -498,7 +503,9 @@
 
   /* Versi kecil: nama.webp punya pasangan nama-kecil.webp. Kalau belum ada, dipakai gambar aslinya. */
   function smallSrc(src) {
-    var small = String(src).replace(/\.webp$/i, "-kecil.webp");
+    /* HP memakai gambar 640px, PC 960px */
+    var suffix = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches ? "-mini.webp" : "-kecil.webp";
+    var small = String(src).replace(/\.webp$/i, suffix);
     return 'src="' + escapeHtml(small) + '" data-full="' + escapeHtml(src) + '"';
   }
   document.addEventListener("error", function (event) {
