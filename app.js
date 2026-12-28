@@ -173,7 +173,7 @@
           '<div class="product-image-wrap">',
             buildUpdateBadge(product),
             product.image
-              ? '<img class="product-image" src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name + " — " + product.game) + '" loading="lazy">'
+              ? '<img class="product-image" ' + smallSrc(product.image) + ' alt="' + escapeHtml(product.name + " — " + product.game) + '" loading="lazy">'
               : '<span class="image-empty">Gambar menyusul</span>',
           '</div>',
           '<div class="product-info">',
@@ -482,6 +482,17 @@
 
   function icon(path) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
 
+  /* Versi kecil: nama.webp punya pasangan nama-kecil.webp. Kalau belum ada, dipakai gambar aslinya. */
+  function smallSrc(src) {
+    var small = String(src).replace(/\.webp$/i, "-kecil.webp");
+    return 'src="' + escapeHtml(small) + '" data-full="' + escapeHtml(src) + '"';
+  }
+  document.addEventListener("error", function (event) {
+    var img = event.target;
+    var full = img.getAttribute && img.getAttribute("data-full");
+    if (full && img.getAttribute("src") !== full) img.setAttribute("src", full);
+  }, true);
+
   function buildGallery(product) {
     slides = getSlides(product);
     slideIndex = 0;
@@ -497,7 +508,7 @@
       '<button class="gallery-zoom-btn" type="button" data-zoom aria-label="Perbesar gambar">' + icon('<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8M11 8v6M8 11h6"></path>') + '</button>' +
       '</div>' +
       (many ? '<div class="dialog-gallery">' + slides.map(function (slide, i) {
-        return '<button class="gallery-thumb" type="button" data-slide="' + i + '" aria-label="Lihat gambar ' + (i + 1) + '"><img src="' + escapeHtml(slide.src) + '" alt=""></button>';
+        return '<button class="gallery-thumb" type="button" data-slide="' + i + '" aria-label="Lihat gambar ' + (i + 1) + '"><img ' + smallSrc(slide.src) + ' alt=""></button>';
       }).join("") + '</div>' : '') +
       '<p class="gallery-caption-hint">' + (many ? "Geser untuk ganti gambar · " : "") + 'Klik gambar untuk zoom</p>';
   }

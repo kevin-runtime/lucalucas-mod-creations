@@ -127,17 +127,17 @@ window.MOD_PRODUCTS = [
 5. Awakening berubah ke Kratos Armor dengan animasi dan jurus custom.`,
     version: "",
     compatibility: "",
-    image: "assets/Foto Mods/KratosStrom/main-kratos.png",
+    image: "assets/Foto Mods/KratosStrom/main-kratos.webp",
     gallery: [
-      "assets/Foto Mods/KratosStrom/k1.png",
-      "assets/Foto Mods/KratosStrom/k2.png",
-      "assets/Foto Mods/KratosStrom/k3.png",
-      "assets/Foto Mods/KratosStrom/k4.png",
-      "assets/Foto Mods/KratosStrom/k5.png",
-      "assets/Foto Mods/KratosStrom/k6.png",
-      "assets/Foto Mods/KratosStrom/k7.png",
-      "assets/Foto Mods/KratosStrom/k8.png",
-      "assets/Foto Mods/KratosStrom/k9.png"
+      "assets/Foto Mods/KratosStrom/k1.webp",
+      "assets/Foto Mods/KratosStrom/k2.webp",
+      "assets/Foto Mods/KratosStrom/k3.webp",
+      "assets/Foto Mods/KratosStrom/k4.webp",
+      "assets/Foto Mods/KratosStrom/k5.webp",
+      "assets/Foto Mods/KratosStrom/k6.webp",
+      "assets/Foto Mods/KratosStrom/k7.webp",
+      "assets/Foto Mods/KratosStrom/k8.webp",
+      "assets/Foto Mods/KratosStrom/k9.webp"
     ],
     videoUrl: "https://youtu.be/CeVB4ChgMqo",
     tutorialUrl: "",
@@ -167,13 +167,13 @@ window.MOD_PRODUCTS = [
 5. Mendukung jurus, summon, ultimate, dan Awakening Pain.`,
     version: "",
     compatibility: "",
-    image: "assets/Foto Mods/CJ dan Kawan Kawan/CJ_main.png",
+    image: "assets/Foto Mods/CJ dan Kawan Kawan/CJ_main.webp",
     gallery: [
-      "assets/Foto Mods/CJ dan Kawan Kawan/cj1.png",
-      "assets/Foto Mods/CJ dan Kawan Kawan/cj2.png",
-      "assets/Foto Mods/CJ dan Kawan Kawan/cj3.png",
-      "assets/Foto Mods/CJ dan Kawan Kawan/cj4.png",
-      "assets/Foto Mods/CJ dan Kawan Kawan/cj5.png"
+      "assets/Foto Mods/CJ dan Kawan Kawan/cj1.webp",
+      "assets/Foto Mods/CJ dan Kawan Kawan/cj2.webp",
+      "assets/Foto Mods/CJ dan Kawan Kawan/cj3.webp",
+      "assets/Foto Mods/CJ dan Kawan Kawan/cj4.webp",
+      "assets/Foto Mods/CJ dan Kawan Kawan/cj5.webp"
     ],
     videoUrl: "https://youtu.be/uMzH__syz3A",
     tutorialUrl: "",
@@ -199,8 +199,8 @@ window.MOD_PRODUCTS = [
     features: ``, // tulis bebas di antara ` `, boleh beberapa baris
     version: "",
     compatibility: "",
-    image: "assets/re 4_ff_1.png",
-    gallery: ["assets/re4-survival.png"], // contoh, ganti dengan screenshot mod milikmu
+    image: "assets/re 4_ff_1.webp",
+    gallery: ["assets/re4-survival.webp"], // contoh, ganti dengan screenshot mod milikmu
     videoUrl: "", // link video YouTube tentang mod (kosong = disembunyikan)
     tutorialUrl: "", // link tutorial (kosong = disembunyikan)
     downloadUrl: "",
@@ -223,8 +223,8 @@ window.MOD_PRODUCTS = [
 3. Motor Faggio dengan model yang telah dimodifikasi.
 4. NPC pembawa besi yang menempel sebagai penumpang Faggio.
 5. Animasi custom CJ saat mengendarai Faggio, sesekali memegang besi yang dibawa penumpang.`, // tulis bebas di antara ` `, boleh beberapa baris
-    image: "assets/Foto Mods/Rayap Besi V1/rayapbesiv1(3).png", // contoh: "assets/mod-gratis-1.png"
-    gallery: ["assets/Foto Mods/Rayap Besi V1/rayapbesiv1(2).png", "assets/Foto Mods/Rayap Besi V1/rayapbesiv1(1).png", "assets/Foto Mods/Rayap Besi V1/rayapbesiv1(4).png"], // contoh, ganti dengan screenshot mod milikmu
+    image: "assets/Foto Mods/Rayap Besi V1/rayapbesiv1(3).webp", // contoh: "assets/mod-gratis-1.png"
+    gallery: ["assets/Foto Mods/Rayap Besi V1/rayapbesiv1(2).webp", "assets/Foto Mods/Rayap Besi V1/rayapbesiv1(1).webp", "assets/Foto Mods/Rayap Besi V1/rayapbesiv1(4).webp"], // contoh, ganti dengan screenshot mod milikmu
     videoUrl: "https://youtu.be/vXYLffX1Iow", // link video YouTube tentang mod (kosong = disembunyikan)
     tutorialUrl: "", // link tutorial (kosong = disembunyikan)
     downloadUrl: "https://www.mediafire.com/file/eyqjmnyscb9excj/Mod+Rayap+Besi+Di+GTA+SA+Jir%C3%B0%C2%9F%C2%98%C2%B9%C3%B0%C2%9F%C2%98%C2%B9%C3%B0%C2%9F%C2%98%C2%B9.rar/file", // tempel link website tujuan di sini
@@ -247,8 +247,8 @@ window.MOD_PRODUCTS = [
 4. Manusia Silver Freestyle melayang di atas sekop di pantai, beri uang $20.
 5. Properti tambahan seperti poster, karpet, stand makanan, dan NPC penonton.
 6. Cheat berubah jadi Manusia Silver.`,
-  image: "assets/Foto Mods/Manusia Silver/silvermain.png", // contoh: "assets/mod-gratis-2.png"
-  gallery: ["assets/Foto Mods/Manusia Silver/silver (1).png", "assets/Foto Mods/Manusia Silver/silver (2).png", "assets/Foto Mods/Manusia Silver/silver (3).png", "assets/Foto Mods/Manusia Silver/silver (4).png", "assets/Foto Mods/Manusia Silver/silver (5).png", "assets/Foto Mods/Manusia Silver/silver (6).png"],
+  image: "assets/Foto Mods/Manusia Silver/silvermain.webp", // contoh: "assets/mod-gratis-2.png"
+  gallery: ["assets/Foto Mods/Manusia Silver/silver (1).webp", "assets/Foto Mods/Manusia Silver/silver (2).webp", "assets/Foto Mods/Manusia Silver/silver (3).webp", "assets/Foto Mods/Manusia Silver/silver (4).webp", "assets/Foto Mods/Manusia Silver/silver (5).webp", "assets/Foto Mods/Manusia Silver/silver (6).webp"],
   videoUrl: "http://www.youtube.com/watch?v=0RopLce884I",
   tutorialUrl: "",
   downloadUrl: "https://www.mediafire.com/file/9ex4xoviapmjg5i/Mod+Manusia+Silver+GTA+SA+Andro+&+PC+v1.3.rar/file", // tempel link dari kolom komentar YouTube di sini
@@ -272,14 +272,14 @@ window.MOD_PRODUCTS = [
 5. Gergaji besi bisa diambil sebagai senjata pukul.
 6. Animasi custom menggergaji dan bergelantungan.
 7. Total 4 file CLEO untuk PC dan Android.`,
-    image: "assets/Foto Mods/Rayap Besi V2/besi2main.png",
+    image: "assets/Foto Mods/Rayap Besi V2/besi2main.webp",
     gallery: [
-      "assets/Foto Mods/Rayap Besi V2/besiupdate (1).png",
-      "assets/Foto Mods/Rayap Besi V2/besiupdate (2).png",
-      "assets/Foto Mods/Rayap Besi V2/besiupdate (3).png",
-      "assets/Foto Mods/Rayap Besi V2/besiupdate (4).png",
-      "assets/Foto Mods/Rayap Besi V2/besiupdate (5).png",
-      "assets/Foto Mods/Rayap Besi V2/besiupdate (6).png"
+      "assets/Foto Mods/Rayap Besi V2/besiupdate (1).webp",
+      "assets/Foto Mods/Rayap Besi V2/besiupdate (2).webp",
+      "assets/Foto Mods/Rayap Besi V2/besiupdate (3).webp",
+      "assets/Foto Mods/Rayap Besi V2/besiupdate (4).webp",
+      "assets/Foto Mods/Rayap Besi V2/besiupdate (5).webp",
+      "assets/Foto Mods/Rayap Besi V2/besiupdate (6).webp"
     ],
     videoUrl: "http://www.youtube.com/watch?v=ByQQKmr_a8M",
     tutorialUrl: "",
@@ -302,10 +302,10 @@ window.MOD_PRODUCTS = [
 3. Keyboard Raksasa melayang dengan animasi tangan mengetik saat belok (replace Baggage)
 4. Dilengkapi collision solid pada knalpot besar dan sisi keyboard
 5. Keyboard bisa melesat, berputar, dan terbang saat memakai NOS`,
-    image: "assets/Foto Mods/Kendaraan ABsUrD/absurdmain.png",
+    image: "assets/Foto Mods/Kendaraan ABsUrD/absurdmain.webp",
     gallery: [
-      "assets/Foto Mods/Kendaraan ABsUrD/absurd (1).png",
-      "assets/Foto Mods/Kendaraan ABsUrD/absurd (2).png"
+      "assets/Foto Mods/Kendaraan ABsUrD/absurd (1).webp",
+      "assets/Foto Mods/Kendaraan ABsUrD/absurd (2).webp"
     ],
     videoUrl: "https://youtu.be/3zx5My9A22A",
     tutorialUrl: "",
@@ -327,9 +327,9 @@ window.MOD_PRODUCTS = [
 2. Ukuran tubuh mini mengikuti kerangka Mini CJ.
 3. Tekstur wajah ekspresi meme pada model 3D Plankton.
 4. Bisa dipakai berlari, memukul, memakai senjata, dan naik kendaraan.`,
-    image: "assets/Foto Mods/Plankton/planktonmain.png",
+    image: "assets/Foto Mods/Plankton/planktonmain.webp",
     gallery: [
-      "assets/Foto Mods/Plankton/plankton1.png"
+      "assets/Foto Mods/Plankton/plankton1.webp"
     ],
     videoUrl: "https://youtu.be/dPeLWwKRNDo",
     tutorialUrl: "",
@@ -351,11 +351,11 @@ window.MOD_PRODUCTS = [
 2. Sepeda Squidward dengan roda yang berputar normal (replace BMX)
 3. Mobil Tak Terlihat hanya menyisakan bayangan, lampu, dan asap (replace Alpha)
 4. Mobil Kerang Squidward lengkap dengan setir dan roda (replace Mower)`,
-    image: "assets/Foto Mods/Kendaraan Spongebob/spongeobmain.png",
+    image: "assets/Foto Mods/Kendaraan Spongebob/spongeobmain.webp",
     gallery: [
-      "assets/Foto Mods/Kendaraan Spongebob/spongebob (1).png",
-      "assets/Foto Mods/Kendaraan Spongebob/spongebob (2).png",
-      "assets/Foto Mods/Kendaraan Spongebob/spongebob (3).png"
+      "assets/Foto Mods/Kendaraan Spongebob/spongebob (1).webp",
+      "assets/Foto Mods/Kendaraan Spongebob/spongebob (2).webp",
+      "assets/Foto Mods/Kendaraan Spongebob/spongebob (3).webp"
     ],
     videoUrl: "https://youtu.be/9tOPgLQz5LY",
     tutorialUrl: "",
@@ -392,7 +392,7 @@ window.MOD_PROJECTS = [
     game: "Resident Evil 4 Remake",
     gameId: "re4-remake",
     description: "Project contoh. Ganti dengan ringkasan karya modding RE4 milikmu.",
-    image: "assets/re4-survival.png",
+    image: "assets/re4-survival.webp",
     label: "CONTOH PROJECT"
   }
 ];

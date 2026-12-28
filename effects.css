@@ -250,3 +250,13 @@ body::after { display: none; }
 
 /* HP: label update kecil supaya gambar tidak tertutup */
 @media (max-width: 560px) { .update-badge { top: 5px; right: 5px; padding: 3px 7px; font-size: 8px; line-height: 1.2; background: rgba(20,10,14,.72); } }
+
+/* ===== HP: efek berat dimatikan supaya tidak lag ===== */
+@media (max-width: 760px), (pointer: coarse) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .hero-art, .hero-art-caption, .hero-scroll { animation: none !important; }
+  .hero-art { filter: none !important; mix-blend-mode: normal; }
+  .hero-glitch { display: none; }
+  .hero-art-wrap::before { filter: none; }
+  .site-header { background: rgba(24,13,17,.95); }
+}
