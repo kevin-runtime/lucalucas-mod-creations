@@ -164,6 +164,11 @@
     }).join("") + '</div>';
   }
 
+  /* HP dengan RAM 4 GB ke bawah: ganti kategori tanpa animasi (hanya Chrome yang memberi tahu RAM) */
+  if (navigator.deviceMemory <= 4 && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
+    document.documentElement.classList.add("hp-lemah");
+  }
+
   /* Kartu dibuat sekali lalu disimpan. Ganti kategori hanya memasang/melepas kartunya. */
   var cardCache = {};
   function renderProducts() {
@@ -204,7 +209,7 @@
     grid.replaceChildren.apply(grid, cards);
 
     /* HP: kartu memudar masuk bersama-sama, satu animasi saja supaya ringan */
-    if (grid.animate && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
+    if (grid.animate && !document.documentElement.classList.contains("hp-lemah") && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) {
       grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
     }
     countLabel.textContent = "Menampilkan " + visible.length + " dari " + products.length + " mod";

@@ -320,3 +320,6 @@ html:has(dialog[open]) :is(.site-header, main, .site-footer, .admin-float),
 html:has(dialog[open]) :is(.site-header, main, .site-footer, .admin-float) * {
   visibility: hidden !important; animation-play-state: paused !important; transition: none !important;
 }
+
+/* HP RAM kecil: penanda kategori langsung pindah, tanpa meluncur */
+html.hp-lemah .filter-pill, html.hp-lemah .type-pill { transition: none !important; }

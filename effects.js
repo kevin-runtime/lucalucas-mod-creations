@@ -256,6 +256,7 @@
     vanish();
   }, 10000);
   document.addEventListener("click", function (event) {
+    if (document.documentElement.classList.contains("hp-lemah")) return;
     if (!event.target.closest(".filter-chip, .type-filter button")) return;
     hero.classList.add("is-picking");
     window.clearTimeout(timer);
