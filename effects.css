@@ -282,3 +282,11 @@ body::after { display: none; }
   32.5%, 69%, 95.5% { opacity: .6; translate: 8px 0; }
   33.5%, 71%, 96.5% { opacity: 0; translate: 0 0; }
 }
+
+/* ===== HP: glitch istirahat saat disentuh + yang di luar layar tidak digambar ===== */
+.hero.is-busy .hero-glitch { visibility: hidden; }
+@media (max-width: 760px), (pointer: coarse) {
+  .product-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+  .about-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+  .site-footer { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+}

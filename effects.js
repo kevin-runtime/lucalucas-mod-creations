@@ -208,3 +208,18 @@
   if ("ResizeObserver" in window) new ResizeObserver(move).observe(group);
   move();
 })();
+
+/* HP: glitch disembunyikan sebentar saat layar di-scroll atau disentuh, muncul lagi setelah diam */
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
+  var timer = 0;
+  function busy() {
+    hero.classList.add("is-busy");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { hero.classList.remove("is-busy"); }, 400);
+  }
+  ["scroll", "touchstart", "touchmove", "pointerdown"].forEach(function (name) {
+    window.addEventListener(name, busy, { passive: true });
+  });
+})();
