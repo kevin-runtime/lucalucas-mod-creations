@@ -266,7 +266,6 @@ body::after { display: none; }
 
 /* ===== HP: yang di luar layar tidak digambar ===== */
 @media (max-width: 760px), (pointer: coarse) {
-  .product-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
   .about-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
   .site-footer { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 }
@@ -307,5 +306,17 @@ body::after { display: none; }
 
 /* HP: bintang hero sedikit di atas kepala */
 @media (max-width: 560px) {
-  .hero-art-wrap .hero-stars { top: -30px; }
+  .hero-art-wrap .hero-stars { top: -40px; }
+}
+
+/* HP: hero memudar saat di-scroll ke bawah, muncul lagi saat kembali */
+@media (max-width: 760px), (pointer: coarse) {
+  .hero .hero-art-wrap.is-visible { transition: opacity .3s ease, visibility 0s; }
+  .hero.is-away .hero-art-wrap.is-visible { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+}
+
+/* Saat popup terbuka: halaman di belakang disembunyikan dan animasinya berhenti */
+html:has(dialog[open]) :is(.site-header, main, .site-footer, .admin-float),
+html:has(dialog[open]) :is(.site-header, main, .site-footer, .admin-float) * {
+  visibility: hidden !important; animation-play-state: paused !important; transition: none !important;
 }

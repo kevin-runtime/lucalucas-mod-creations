@@ -36,6 +36,7 @@
   var grid = document.getElementById("products-grid");
   var places = {};
   function remember(animate) {
+    if (fixedHeader.matches) return; /* di HP kartu tidak dianimasikan berpindah */
     var next = {};
     Array.prototype.forEach.call(grid.children, function (card) {
       var id = card.getAttribute("data-open-product");
@@ -57,6 +58,7 @@
 
   /* 4. Kilau kaca mengikuti kursor */
   grid.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse") return;
     var card = event.target.closest(".product-card");
     if (!card) return;
     var rect = card.getBoundingClientRect();
@@ -249,8 +251,8 @@
   /* tiap 10 detik, hanya kalau hero terlihat dan layar sedang tidak di-scroll */
   window.addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true });
   window.setInterval(function () {
-    if (document.hidden || Date.now() - lastScroll < 600) return;
-    if (hero.classList.contains("is-offscreen") || hero.classList.contains("is-picking")) return;
+    if (document.hidden || document.querySelector("dialog[open]") || Date.now() - lastScroll < 600) return;
+    if (hero.classList.contains("is-offscreen") || hero.classList.contains("is-picking") || hero.classList.contains("is-away")) return;
     vanish();
   }, 10000);
   document.addEventListener("click", function (event) {
@@ -262,4 +264,17 @@
       glitch();
     }, 1500); /* lama tunggu setelah pilihan terakhir */
   }, true);
+})();
+
+/* HP: hero memudar lalu tidak digambar saat sudah di-scroll ke bawah */
+(function () {
+  var hero = document.querySelector(".hero");
+  var wrap = document.querySelector(".hero-art-wrap");
+  if (!hero || !wrap || !("IntersectionObserver" in window)) return;
+  if (!window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
+  new IntersectionObserver(function (entries) {
+    var entry = entries[entries.length - 1];
+    /* hilang kalau bagian atasnya sudah lewat dan yang tersisa kurang dari 60% */
+    hero.classList.toggle("is-away", entry.boundingClientRect.top < 0 && entry.intersectionRatio < 0.6);
+  }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(wrap);
 })();
